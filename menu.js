@@ -406,6 +406,40 @@
                 'div',
                 { class: 'item-right' },
                 h('span', { class: 'tag tag--estavel' }, it.category),
+                it.category === 'Agrícola'
+                  ? h(
+                      'button',
+                      {
+                        type: 'button',
+                        class: 'action-btn action-btn--sm',
+                        onClick: async (ev) => {
+                          const qtdStr = prompt(`Quantas unidades de "${it.item_name}" vender ao governo? (Você tem ${it.quantity})`, String(it.quantity));
+                          if (!qtdStr) return;
+                          const qtd = Math.floor(Number(qtdStr));
+                          if (!Number.isInteger(qtd) || qtd <= 0 || qtd > it.quantity) {
+                            alert('Quantidade inválida.');
+                            return;
+                          }
+                          const btn = ev.currentTarget;
+                          btn.disabled = true;
+                          try {
+                            const res = await apiFetch('/api/fazenda/vender-governo', {
+                              method: 'POST',
+                              body: JSON.stringify({ inventoryId: it.id, item_id: it.id, itemId: it.id, quantidade: qtd }),
+                            });
+                            if (res && typeof res.saldo === 'number') updateBalanceUI(res.saldo);
+                            else if (res && typeof res.balance === 'number') updateBalanceUI(res.balance);
+                            alert(res.mensagem || `Vendido ${qtd}x ${it.item_name} ao governo!`);
+                            openActionModal('inventario');
+                          } catch (err) {
+                            btn.disabled = false;
+                            alert(err.message || 'Erro ao vender ao governo.');
+                          }
+                        },
+                      },
+                      'Vender ao Gov.'
+                    )
+                  : null,
                 h(
                   'button',
                   {

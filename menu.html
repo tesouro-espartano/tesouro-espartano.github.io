@@ -313,7 +313,7 @@
   window.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       if (location.hash && location.hash.includes("auth=")) {
-        history.replaceState(null, "", location.pathname + location.search);
+        history.replaceState(null, "", location.pathname.replace(/^\/+/, "/") + location.search);
       }
     }, 300);
   });

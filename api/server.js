@@ -360,14 +360,14 @@ app.get('/api/inventory', authMiddleware, async (req, res) => {
          LEFT JOIN users u ON u.id = p.owner_id
          WHERE p.owner_id = ? OR (p.owner_id IS NULL AND LOWER(p.owner) = LOWER(?))
          ORDER BY category ASC, id ASC`,
-        [req.user.username]
+        [req.user.id, req.user.username]
       ),
       queryAll(
         `SELECT id, shop_item_id, item_name, category, description, image_url, quantity, acquired_at
          FROM inventory
-         WHERE LOWER(owner) = LOWER(?) AND quantity > 0
+         WHERE (owner_id = ? OR (owner_id IS NULL AND LOWER(owner) = LOWER(?))) AND quantity > 0
          ORDER BY id DESC`,
-        [req.user.username]
+        [req.user.id, req.user.username]
       ),
     ]);
 

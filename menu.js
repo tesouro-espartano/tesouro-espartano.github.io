@@ -406,7 +406,7 @@
                 'div',
                 { class: 'item-right' },
                 h('span', { class: 'tag tag--estavel' }, it.category),
-                it.category === 'Agrícola'
+                (it.category === 'Agrícola' || it.category === 'Minério')
                   ? h(
                       'button',
                       {

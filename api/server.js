@@ -359,7 +359,7 @@ app.get('/api/inventory', authMiddleware, async (req, res) => {
          FROM properties p
          LEFT JOIN users u ON u.id = p.owner_id
          WHERE p.owner_id = ? OR (p.owner_id IS NULL AND LOWER(p.owner) = LOWER(?))
-         ORDER BY category ASC, id ASC`,
+         ORDER BY p.category ASC, p.id ASC`,
         [req.user.id, req.user.username]
       ),
       queryAll(
